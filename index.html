@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Daftar Akun P3H — LP3H YPI Darussunah</title>
+  <meta name="description" content="Tutorial interaktif langkah demi langkah pendaftaran akun Pendamping Proses Produk Halal (P3H) LP3H YPI Darussunah." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1B3A6B',
+              dark: '#12284B',
+              light: '#274F8E',
+              soft: '#EEF3FA'
+            },
+            gold: {
+              DEFAULT: '#C9A84C',
+              dark: '#B08F35',
+              soft: '#FBF6E8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.25s ease-out forwards; }
+    .btn-3d {
+      box-shadow: 0 3px 0 rgba(18, 40, 75, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(18, 40, 75, 0.28);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased pb-28">
+
+  <!-- STICKY HEADER & PROGRESS BAR -->
+  <header class="sticky top-0 z-40 bg-navy text-white shadow-md">
+    <div class="max-w-3xl mx-auto px-4 pt-3 pb-2.5">
+      <div class="flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-white p-1 shadow-sm border border-gold/60 flex items-center justify-center shrink-0">
+            <img src="img/logo-lp3h-darussunah.jpg" alt="Logo LP3H Darussunah" class="w-full h-full object-contain rounded-lg" />
+          </div>
+          <div class="min-w-0">
+            <p class="text-[10px] sm:text-[11px] uppercase tracking-wider text-gold font-bold leading-tight truncate">
+              LP3H YPI Darussunah &bull; No. Reg 2603000004
+            </p>
+            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">
+              Panduan Daftar Akun P3H
+            </h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="hidden sm:flex w-8 h-10 rounded-lg bg-white p-1 items-center justify-center border border-white/30">
+            <img src="img/logo-halal-indonesia.jpg" alt="Logo Halal Indonesia" class="w-full h-full object-contain" />
+          </div>
+          <button onclick="resetProgress()" title="Ulangi Progres"
+                  class="text-xs text-white/80 hover:text-gold transition px-2.5 py-1.5 rounded-lg border border-white/25 bg-white/5">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5">
+        <div class="flex items-center justify-between text-xs mb-1">
+          <span class="text-white/85">Progres Pendaftaran Anda</span>
+          <span id="progress-text" class="font-bold text-gold">0% (0/9 Selesai)</span>
+        </div>
+        <div class="w-full bg-navy-dark rounded-full h-2 overflow-hidden">
+          <div id="progress-bar" class="bg-gold h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Stepper Pills -->
+    <div class="bg-white border-b border-slate-200">
+      <div id="step-pills" class="max-w-3xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="max-w-3xl mx-auto px-4 pt-5">
+    <!-- Dynamic Step Card Container -->
+    <div id="step-container" class="animate-fade"></div>
+
+    <!-- ADMIN WHATSAPP CTA CARD -->
+    <section class="mt-7 bg-navy rounded-2xl p-5 sm:p-6 text-white shadow-md border border-navy-light">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-gold/20 border border-gold/40 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-bold text-base sm:text-lg leading-snug">Butuh Bantuan atau Kendala Pendaftaran?</h2>
+            <p class="text-sm text-white/80 mt-1">Hubungi Admin LP3H Darussunah untuk verifikasi profil, akses LMS, atau pengiriman sertifikat.</p>
+          </div>
+        </div>
+        <a href="https://wa.me/6281386108624?text=Assalamu%27alaikum%20Admin%20LP3H%20Darussunah%2C%20saya%20calon%20P3H%20ingin%20bertanya%20terkait%20pendaftaran%20akun."
+           target="_blank" rel="noopener noreferrer"
+           class="btn-3d inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-dark text-navy-dark font-extrabold text-sm px-5 py-3 rounded-xl shrink-0">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.359 5l-1.422 5.188 5.313-1.391c1.469.797 3.125 1.219 4.719 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.484-5.297-4.688-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .406.016.594.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.781 1.297 1.688 2.094 1.156 1.031 2.141 1.359 2.438 1.516.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.578.344.078.125.078.734-.172 1.438z"/>
+          </svg>
+          Chat Admin WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 mt-6 pb-4">
+      LP3H YPI Darussunah (No. Reg BPJPH: 2603000004) &bull; Tutor Internal Calon P3H
+    </footer>
+  </main>
+
+  <!-- STICKY BOTTOM THUMB NAVIGATION -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-4px_14px_rgba(0,0,0,0.06)]">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="btn-prev" onclick="changeStep(-1)"
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-sm active:scale-[0.98] transition disabled:opacity-40 disabled:pointer-events-none">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
+        </svg>
+        Sebelumnya
+      </button>
+
+      <span id="step-indicator" class="hidden sm:inline-block text-xs font-bold text-slate-500">
+        Langkah 1 dari 9
+      </span>
+
+      <button id="btn-next" onclick="changeStep(1)"
+              class="btn-3d flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-bold text-sm disabled:opacity-40 disabled:pointer-events-none">
+        Selanjutnya
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- LIGHTBOX IMAGE ZOOM MODAL -->
+  <div id="lightbox" onclick="closeLightbox()"
+       class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6">
+    <div class="relative max-w-5xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" aria-label="Tutup gambar"
+              class="self-end mb-2 inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3.5 py-2 rounded-full border border-white/25">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+        Tutup
+      </button>
+      <div class="w-full max-h-[80vh] overflow-auto rounded-xl bg-white p-1.5 shadow-2xl">
+        <img id="lightbox-img" src="" alt="" class="w-full h-auto rounded-lg mx-auto" />
+      </div>
+      <p id="lightbox-caption" class="text-white/90 text-xs sm:text-sm text-center mt-3 max-w-2xl leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-navy-dark text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2 whitespace-nowrap">
+    <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+    </svg>
+    <span id="toast-msg">Berhasil disalin!</span>
+  </div>
+
+  <!-- APPLICATION DATA & LOGIC -->
+  <script>
+    const STORAGE_KEY_DONE = 'lp3h_darussunah_p3h_done_v2';
+    const STORAGE_KEY_STEP = 'lp3h_darussunah_p3h_step_v2';
+
+    const stepsData = [
+      {
+        id: 1,
+        shortTitle: 'Buat Akun',
+        title: 'Buka Portal SiHalal & Buat Akun',
+        subtitle: 'Mulai pendaftaran akun Pendamping PPH melalui situs resmi BPJPH.',
+        copyItems: [
+          { label: 'Alamat Website Portal Lembaga', value: 'https://lembaga.halal.go.id', isLink: true }
+        ],
+        instructions: [
+          'Buka browser di HP atau laptop Anda (disarankan Google Chrome).',
+          'Kunjungi laman resmi <strong>lembaga.halal.go.id</strong> menggunakan tombol <em>Buka</em> atau <em>Salin</em> di atas.',
+          'Pada halaman login SiHalal, gulir ke bawah tombol LOGIN lalu klik tautan <strong>Create an account / Buat Akun</strong>.'
+        ],
+        callout: {
+          type: 'info',
+          title: 'Persiapan Awal',
+          text: 'Siapkan email aktif, nomor WhatsApp aktif, foto KTP yang terang & jelas, file Ijazah, serta nomor rekening bank atas nama pribadi.'
+        },
+        images: [
+          {
+            src: 'img/01-login-buat-akun.jpg',
+            caption: 'Halaman login SiHalal (lembaga.halal.go.id) — klik tautan "Create an account / Buat Akun" pada tanda panah merah.'
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: 'Daftar PPH',
+        title: 'Pilih Pelatihan Pendamping PPH & Registrasi',
+        subtitle: 'Isi formulir pendaftaran awal dengan memilih tipe pengguna yang tepat.',
+        copyItems: [],
+        instructions: [
+          'Pada kolom <strong>Tipe Pengguna / Type of User</strong>, klik pilihan lalu pilih <strong>Pelatihan Pendamping PPH</strong>.',
+          'Masukkan <strong>No. HP</strong> aktif dan <strong>E-mail</strong> aktif Anda.',
+          'Buat <strong>Kata Sandi (Password)</strong> yang mudah diingat, lalu ketik ulang di kolom Konfirmasi Kata Sandi.',
+          'Klik tombol <strong>Kirim</strong>. Setelah berhasil terdaftar, login kembali ke akun Anda untuk melengkapi data.'
+        ],
+        callout: {
+          type: 'warning',
+          title: 'Jangan Sampai Salah Pilih!',
+          text: 'Wajib memilih <strong>Pelatihan Pendamping PPH</strong> (bukan Lembaga Pendamping / LP3H). Catat email dan kata sandi Anda agar tidak lupa.'
+        },
+        images: [
+          {
+            src: 'img/02-pendaftaran-pelatihan-pph.jpg',
+            caption: 'Formulir Pendaftaran SiHalal — pastikan memilih "Pelatihan Pendamping PPH" lalu lengkapi No. HP, Email, dan Kata Sandi.'
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: 'Keamanan 2FA',
+        title: 'Pasang Google Authenticator (Login 6 PIN)',
+        subtitle: 'Aktifkan verifikasi 2 langkah agar dapat masuk ke dashboard SiHalal.',
+        copyItems: [
+          { label: 'Nama Aplikasi (Play Store / App Store)', value: 'Google Authenticator', isLink: false }
+        ],
+        instructions: [
+          'Unduh dan instal aplikasi <strong>Google Authenticator</strong> di Google Play Store (Android) atau App Store (iOS).',
+          'Buka menu <strong>Setup 2FA</strong> saat login di Portal P3H, lalu klik <strong>Lanjut</strong>.',
+          'Buka aplikasi Google Authenticator, pilih <strong>Scan QR Code</strong> yang tampil di layar portal, dan <strong>simpan kunci rahasia</strong> di tempat aman.',
+          'Masukkan <strong>kode 6 digit</strong> yang muncul di aplikasi Google Authenticator, lalu klik <strong>Verifikasi Kode</strong>.'
+        ],
+        callout: {
+          type: 'warning',
+          title: 'Penting Tentang Kunci Rahasia',
+          text: 'Jangan hapus aplikasi Google Authenticator setelah terhubung. Selalu simpan kunci rahasia cadangan untuk berjaga-jaga jika Anda berganti HP.'
+        },
+        images: [
+          {
+            src: 'img/03-tutorial-google-authenticator.jpg',
+            maxWidth: 'max-w-md mx-auto',
+            caption: 'Tutorial 4 langkah Setup Google Authenticator LP3H Darussunah.'
+          }
+        ]
+      },
+      {
+        id: 4,
+        shortTitle: 'Profil & KTP',
+        title: 'Lengkapi Data Diri, Upload KTP & Pilih Lembaga',
+        subtitle: 'Lengkapi biodata, foto KTP, rekening pribadi, ijazah, dan pilih LP3H Darussunah.',
+        copyItems: [
+          { label: 'Nama Lembaga Resmi (Wajib Dipilih)', value: 'YAYASAN PENDIDIKAN ISLAM DARUSSUNAH', isLink: false }
+        ],
+        instructions: [
+          'Pada halaman dashboard Tenaga Pendamping, klik tombol <strong>EDIT</strong> di kiri atas.',
+          'Klik tombol biru muda <strong>Upload KTP</strong>, unggah foto KTP yang jelas (JPG/PNG/WebP maks. 5 MB), lalu klik <strong>Baca KTP</strong>.',
+          'Tunggu pembacaan otomatis (OCR). Jika gagal terbaca, ulangi unggah foto yang lebih terang. Setelah muncul, klik <strong>OK</strong> lalu <strong>ketik/koreksi manual kolom NIK dan NAMA</strong> agar 100% benar.',
+          'Isi <strong>Alamat tempat tinggal sesuai DOMISILI</strong> (boleh berbeda dengan alamat di KTP), lengkapi Tempat/Tanggal Lahir, Pendidikan Terakhir, dan Nama Universitas/Sekolah.',
+          'Isi <strong>Data Bank & Nomor Rekening atas nama sendiri</strong>.',
+          'Pada bagian <strong>Lembaga Pendamping PPH</strong>, pilih Nama Lembaga: <strong>YAYASAN PENDIDIKAN ISLAM DARUSSUNAH</strong>.',
+          'Unggah <strong>Ijazah (PDF/gambar)</strong> pada bagian Dokumen Persyaratan, lalu klik tombol biru <strong>SIMPAN PERUBAHAN</strong>.'
+        ],
+        callout: {
+          type: 'warning',
+          title: 'Checklist Wajib Sebelum Klik Simpan',
+          text: '1) Pastikan <strong>NIK dan Nama</strong> sudah dikoreksi manual agar akurat. 2) <strong>No. Rekening Bank wajib atas nama sendiri</strong>. 3) Lembaga wajib pilih <strong>YAYASAN PENDIDIKAN ISLAM DARUSSUNAH</strong>.'
+        },
+        images: [
+          {
+            src: 'img/04-klik-edit-profil.jpg',
+            caption: '4.1 Klik tombol EDIT di pojok kiri atas untuk mengisi data diri lengkap & No. Rekening atas nama sendiri.'
+          },
+          {
+            src: 'img/05-form-edit-upload-ktp.jpg',
+            caption: '4.2 Halaman Edit Profil — klik tombol biru muda "Upload KTP".'
+          },
+          {
+            src: 'img/06-popup-upload-baca-ktp.jpg',
+            caption: '4.3 Jendela Upload dan Baca KTP — unggah foto KTP yang jelas lalu klik "Baca KTP".'
+          },
+          {
+            src: 'img/07-proses-ocr-ktp.jpg',
+            caption: '4.4 Proses pembacaan teks (OCR) KTP — ulangi jika belum terbaca, lalu klik OK untuk koreksi manual NIK & Nama.'
+          },
+          {
+            src: 'img/08-cek-nik-nama-domisili.jpg',
+            caption: '4.5 Pastikan NIK & Nama benar, lalu isi Alamat tempat tinggal sesuai DOMISILI.'
+          },
+          {
+            src: 'img/09-pilih-lembaga-darussunah.jpg',
+            caption: '4.6 Pilih Nama Lembaga: "YAYASAN PENDIDIKAN ISLAM DARUSSUNAH" dan unggah Ijazah.'
+          }
+        ]
+      },
+      {
+        id: 5,
+        shortTitle: 'Lapor Admin',
+        title: 'Hubungi Admin & Akses LMS BPJPH',
+        subtitle: 'Laporkan kelengkapan data ke Admin agar status berubah menjadi Peserta Pelatihan.',
+        copyItems: [],
+        instructions: [
+          'Setelah seluruh data diri dan dokumen disimpan lengkap, <strong>segera hubungi Admin LP3H Darussunah</strong> melalui tombol WhatsApp di bawah.',
+          'Tunggu Admin memproses status registrasi Anda hingga berubah menjadi <strong>PESERTA PELATIHAN</strong>.',
+          'Buka kembali halaman profil Anda, lalu klik tombol biru <strong>Akses LMS BPJPH</strong> di sisi kanan layar.'
+        ],
+        callout: {
+          type: 'action',
+          title: 'Konfirmasi Data Lengkap ke Admin',
+          text: 'Sudah melengkapi profil dan memilih Yayasan Pendidikan Islam Darussunah? Segera kirim konfirmasi agar akses LMS dibuka.',
+          ctaLabel: 'Lapor Data Lengkap via WhatsApp',
+          ctaUrl: 'https://wa.me/6281386108624?text=Assalamu%27alaikum%20Admin%20LP3H%20Darussunah%2C%20saya%20sudah%20melengkapi%20data%20profil%20dan%20memilih%20Yayasan%20Pendidikan%20Islam%20Darussunah%20di%20SiHalal.%20Mohon%20bantuannya%20untuk%20aktivasi%20Peserta%20Pelatihan.'
+        },
+        images: [
+          {
+            src: 'img/10-akses-lms-bpjph.jpg',
+            caption: 'Status Registrasi berubah menjadi "PESERTA PELATIHAN" — klik tombol biru "Akses LMS BPJPH".'
+          }
+        ]
+      },
+      {
+        id: 6,
+        shortTitle: '57 Video',
+        title: 'Simak 57 Video Pelatihan di LMS',
+        subtitle: 'Ikuti seluruh materi video pelatihan dari awal hingga selesai.',
+        copyItems: [],
+        instructions: [
+          'Pada halaman LMS BPJPH, mulai putar materi dari video pertama (<strong>0.1 Sambutan Kepala BPJPH</strong>) sampai seluruh <strong>57 video pendek</strong> tuntas.',
+          'Tonton setiap video sampai selesai penuh sebelum berpindah ke video berikutnya pada kolom <strong>Daftar Video</strong> di sisi kanan.'
+        ],
+        callout: {
+          type: 'warning',
+          title: 'Aturan Wajib Video LMS',
+          text: 'Ke-<strong>57 video tidak dapat dilewati (skip) atau dipercepat</strong>. Putar secara normal hingga selesai agar sistem mencatat kelulusan materi Anda.'
+        },
+        images: [
+          {
+            src: 'img/11-pelatihan-57-video-lms.jpg',
+            caption: 'Tampilan halaman materi Pelatihan Pendamping Proses Produk Halal di LMS BPJPH.'
+          }
+        ]
+      },
+      {
+        id: 7,
+        shortTitle: 'Kuis',
+        title: 'Selesaikan Kuis dengan Minimal Nilai 60',
+        subtitle: 'Kerjakan seluruh evaluasi pembelajaran hingga mencapai nilai minimal kelulusan.',
+        copyItems: [],
+        instructions: [
+          'Buka panel <strong>Kuis</strong> yang berada di sisi kiri halaman LMS.',
+          'Klik tombol <strong>Mulai Kuis</strong> secara berurutan pada: <strong>Pre Test</strong>, <strong>Post Test</strong>, seluruh <strong>Evaluasi Materi</strong>, serta <strong>Tugas 1 & Tugas 2</strong>.',
+          'Pastikan Anda meraih nilai <strong>minimal 60</strong> di setiap kuis dan cek hasilnya melalui tombol <strong>Nilai</strong>.'
+        ],
+        callout: {
+          type: 'info',
+          title: 'Standar Kelulusan',
+          text: 'Pastikan seluruh kuis dan tugas sudah dikerjakan dengan skor <strong>minimal 60</strong> agar Sertifikat Pelatihan dapat diterbitkan.'
+        },
+        images: [
+          {
+            src: 'img/12-kuis-evaluasi-lms.jpg',
+            caption: 'Daftar Kuis di sisi kiri halaman LMS (Pre Test, Post Test, Evaluasi Materi, Tugas 1 & 2).'
+          }
+        ]
+      },
+      {
+        id: 8,
+        shortTitle: 'Sertifikat',
+        title: 'Download Sertifikat & Kirim ke Admin Lembaga',
+        subtitle: 'Unduh sertifikat kelulusan Anda dan kirimkan ke Admin LP3H Darussunah.',
+        copyItems: [],
+        instructions: [
+          'Setelah 57 video dan seluruh kuis tuntas, buka kembali portal <strong>lembaga.halal.go.id</strong>.',
+          'Klik ikon <strong>Menu</strong> di bilah biru sebelah kiri.',
+          'Klik menu <strong>Sertifikat Pelatihan Pendamping</strong>.',
+          'Unduh (<em>Download</em>) file sertifikat Anda, lalu segera <strong>kirim ke Admin LP3H Darussunah</strong>.'
+        ],
+        callout: {
+          type: 'action',
+          title: 'Kirim Sertifikat ke Admin',
+          text: 'Setelah sertifikat selesai diunduh, klik tombol di bawah untuk mengirimkannya ke WhatsApp Admin LP3H Darussunah.',
+          ctaLabel: 'Kirim Sertifikat ke WhatsApp Admin',
+          ctaUrl: 'https://wa.me/6281386108624?text=Assalamu%27alaikum%20Admin%20LP3H%20Darussunah%2C%20saya%20telah%20menyelesaikan%20pelatihan%20P3H.%20Berikut%20saya%20kirimkan%20Sertifikat%20Pelatihan%20Pendamping%20saya.'
+        },
+        images: [
+          {
+            src: 'img/13-download-sertifikat.jpg',
+            caption: 'Klik Menu di sidebar kiri lalu pilih "Sertifikat Pelatihan Pendamping" untuk mengunduh sertifikat.'
+          }
+        ]
+      },
+      {
+        id: 9,
+        shortTitle: 'Akun PTSP',
+        title: 'Login PTSP Halal, Pakta Integritas & Upload Buku Rekening',
+        subtitle: 'Tahap akhir aktivasi akun Pendamping PPH resmi Anda.',
+        copyItems: [
+          { label: 'Website Akun Pendamping Resmi', value: 'https://ptsp.halal.go.id', isLink: true }
+        ],
+        instructions: [
+          'Buka website <strong>ptsp.halal.go.id</strong> lalu login menggunakan <strong>email yang sama</strong> saat pendaftaran sebelumnya.',
+          'Baca seluruh poin <strong>Pakta Integritas Pendamping Proses Produk Halal (P3H)</strong> lalu klik tombol hijau <strong>SETUJU</strong>.',
+          'Update data diri: pilih status <strong>Pekerjaan</strong> (PNS / Non PNS & jenis pekerjaan).',
+          'Lengkapi <strong>Data Rekening</strong> (pilih Bank yang tersedia, Nama Pemilik Rekening, Nomor Rekening) dan pilih status kepemilikan <strong>NPWP</strong>.',
+          'Pada bagian <strong>Upload File Rekening</strong>, klik <em>Choose File</em> untuk mengunggah <strong>foto buku rekening bank</strong> Anda.',
+          'Klik tombol biru <strong>Simpan</strong>. Selesai — selamat bergabung di LP3H Darussunah!'
+        ],
+        callout: {
+          type: 'success',
+          title: 'Selamat Bergabung Menjadi P3H!',
+          text: 'Catatan Bank: Jika belum memiliki rekening dari bank pilihan di formulir PTSP, mohon membuat rekening baru dari salah satu bank yang tertera di daftar. Setelah klik <strong>Simpan</strong>, akun Anda resmi siap digunakan!'
+        },
+        images: [
+          {
+            src: 'img/14-pakta-integritas-setuju.jpg',
+            maxWidth: 'max-w-xs mx-auto',
+            caption: '9.1 Halaman Pakta Integritas P3H — klik tombol hijau "SETUJU".'
+          },
+          {
+            src: 'img/15-ptsp-pekerjaan-rekening.png',
+            caption: '9.2 Formulir pembaruan data Pekerjaan dan pilihan Bank di PTSP Halal.'
+          },
+          {
+            src: 'img/16-ptsp-npwp-upload-rekening.png',
+            caption: '9.3 Lengkapi Nama Pemilik & Nomor Rekening, Data NPWP, Upload Foto Buku Rekening, lalu klik "Simpan".'
+          }
+        ]
+      }
+    ];
+
+    // State Management
+    let completedSteps = JSON.parse(localStorage.getItem(STORAGE_KEY_DONE) || '[]');
+    let currentStepIndex = parseInt(localStorage.getItem(STORAGE_KEY_STEP) || '0', 10);
+    if (isNaN(currentStepIndex) || currentStepIndex < 0 || currentStepIndex >= stepsData.length) {
+      currentStepIndex = 0;
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY_DONE, JSON.stringify(completedSteps));
+      localStorage.setItem(STORAGE_KEY_STEP, String(currentStepIndex));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Tersalin: ' + text));
+      } else {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Tersalin: ' + text);
+      }
+    }
+
+    function openLightbox(src, caption) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-img').alt = caption;
+      document.getElementById('lightbox-caption').textContent = caption;
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    function toggleComplete(stepId) {
+      const idx = completedSteps.indexOf(stepId);
+      if (idx > -1) {
+        completedSteps.splice(idx, 1);
+      } else {
+        completedSteps.push(stepId);
+        showToast('Langkah ' + stepId + ' ditandai selesai!');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function goToStep(index) {
+      currentStepIndex = index;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeStep(delta) {
+      const next = currentStepIndex + delta;
+      if (next >= 0 && next < stepsData.length) {
+        goToStep(next);
+      }
+    }
+
+    function resetProgress() {
+      if (confirm('Ulangi semua progres pendaftaran dari awal?')) {
+        completedSteps = [];
+        currentStepIndex = 0;
+        saveState();
+        renderAll();
+        showToast('Progres berhasil direset.');
+      }
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderCallout(callout) {
+      if (!callout) return '';
+      const styles = {
+        warning: {
+          box: 'bg-amber-50 border-amber-300 text-amber-950',
+          iconColor: 'text-amber-600',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>'
+        },
+        info: {
+          box: 'bg-navy-soft border-navy/20 text-navy-dark',
+          iconColor: 'text-navy',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/>'
+        },
+        success: {
+          box: 'bg-emerald-50 border-emerald-300 text-emerald-950',
+          iconColor: 'text-emerald-600',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'
+        },
+        action: {
+          box: 'bg-gold-soft border-gold text-navy-dark',
+          iconColor: 'text-gold-dark',
+          icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/>'
+        }
+      };
+      const s = styles[callout.type] || styles.info;
+      const ctaBtn = callout.ctaUrl
+        ? `<a href="${callout.ctaUrl}" target="_blank" rel="noopener noreferrer" class="btn-3d mt-3 inline-flex items-center gap-2 bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl">${callout.ctaLabel} &rarr;</a>`
+        : '';
+
+      return `
+        <div class="mt-5 p-4 rounded-xl border ${s.box}">
+          <div class="flex items-start gap-3">
+            <svg class="w-5 h-5 shrink-0 mt-0.5 ${s.iconColor}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${s.icon}</svg>
+            <div class="text-sm leading-relaxed">
+              <p class="font-bold mb-0.5">${callout.title}</p>
+              <p>${callout.text}</p>
+              ${ctaBtn}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const total = stepsData.length;
+      const doneCount = completedSteps.length;
+      const pct = Math.round((doneCount / total) * 100);
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = `${pct}% (${doneCount}/${total} Selesai)`;
+
+      // Step Pills
+      const pillsEl = document.getElementById('step-pills');
+      pillsEl.innerHTML = stepsData.map((step, idx) => {
+        const isActive = idx === currentStepIndex;
+        const isDone = completedSteps.includes(step.id);
+        let cls = 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+        if (isActive) {
+          cls = 'bg-navy text-white border-navy shadow-sm';
+        } else if (isDone) {
+          cls = 'bg-emerald-50 text-emerald-700 border-emerald-300';
+        }
+        return `
+          <button onclick="goToStep(${idx})" id="pill-${idx}"
+                  class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${cls}">
+            ${isDone
+              ? `<svg class="w-3.5 h-3.5 ${isActive ? 'text-gold' : 'text-emerald-600'}" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>`
+              : `<span class="w-4 h-4 rounded-full inline-flex items-center justify-center text-[10px] ${isActive ? 'bg-gold text-navy-dark font-bold' : 'bg-slate-200 text-slate-700'}">${step.id}</span>`
+            }
+            <span>${step.shortTitle}</span>
+          </button>
+        `;
+      }).join('');
+
+      const activePill = document.getElementById('pill-' + currentStepIndex);
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
+      // Current Step Card
+      const step = stepsData[currentStepIndex];
+      const isDone = completedSteps.includes(step.id);
+
+      const copySection = step.copyItems.length > 0 ? `
+        <div class="mt-4 space-y-2.5">
+          ${step.copyItems.map(item => `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="min-w-0">
+                <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">${item.label}</p>
+                <p class="text-sm font-bold text-navy truncate select-all">${item.value}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="copyText('${escapeAttr(item.value)}')"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-gold-soft border border-slate-300 text-xs font-bold text-navy transition active:scale-95">
+                  <svg class="w-3.5 h-3.5 text-gold-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184"/>
+                  </svg>
+                  Salin
+                </button>
+                ${item.isLink ? `
+                  <a href="${item.value}" target="_blank" rel="noopener noreferrer"
+                     class="btn-3d inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-gold hover:bg-gold-dark text-navy-dark text-xs font-extrabold">
+                    Buka &nearr;
+                  </a>
+                ` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const imagesHtml = step.images.map(img => `
+        <figure class="mt-5">
+          <div class="group relative ${img.maxWidth || 'w-full'} rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm cursor-zoom-in"
+               onclick="openLightbox('${escapeAttr(img.src)}', '${escapeAttr(img.caption)}')">
+            <img src="${img.src}" alt="${escapeAttr(img.caption)}" loading="lazy"
+                 class="w-full h-auto block transition duration-200 group-hover:opacity-95" />
+            <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 bg-navy/85 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full shadow">
+              <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6"/>
+              </svg>
+              Ketuk untuk perbesar
+            </span>
+          </div>
+          <figcaption class="text-xs text-slate-600 mt-2 text-center leading-snug font-medium">${img.caption}</figcaption>
+        </figure>
+      `).join('');
+
+      const container = document.getElementById('step-container');
+      container.classList.remove('animate-fade');
+      void container.offsetWidth;
+      container.classList.add('animate-fade');
+
+      container.innerHTML = `
+        <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="h-1.5 bg-gradient-to-r from-navy via-navy-light to-gold"></div>
+          <div class="p-5 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-soft text-navy text-xs font-bold">
+                LANGKAH ${step.id} DARI ${total}
+              </span>
+              ${isDone
+                ? `<span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                    Sudah Selesai
+                  </span>`
+                : `<span class="text-xs text-slate-400 font-medium">Belum ditandai selesai</span>`
+              }
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-extrabold text-navy leading-snug">${step.title}</h2>
+            <p class="text-sm text-slate-500 mt-1">${step.subtitle}</p>
+
+            ${copySection}
+
+            <ol class="mt-5 space-y-3.5">
+              ${step.instructions.map((text, i) => `
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-full bg-gold/20 text-navy-dark font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 border border-gold/50">
+                    ${i + 1}
+                  </span>
+                  <span class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">${text}</span>
+                </li>
+              `).join('')}
+            </ol>
+
+            ${renderCallout(step.callout)}
+
+            <div class="mt-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Tangkapan Layar Panduan</p>
+              ${imagesHtml}
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="text-xs text-slate-500">Sudah menyelesaikan langkah ini? Tandai selesai untuk menyimpan progres.</p>
+              <button onclick="toggleComplete(${step.id})"
+                      class="btn-3d w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-extrabold text-sm ${
+                        isDone
+                          ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                          : 'bg-gold hover:bg-gold-dark text-navy-dark'
+                      }">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                ${isDone ? 'Selesai (Klik untuk Batal)' : 'Tandai Langkah Ini Selesai'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+
+      document.getElementById('btn-prev').disabled = currentStepIndex === 0;
+      document.getElementById('btn-next').disabled = currentStepIndex === total - 1;
+      document.getElementById('step-indicator').textContent = `Langkah ${step.id} dari ${total}`;
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
